@@ -1,0 +1,11 @@
+{
+  "name": "max30102",
+  "author": "",
+  "pins": [
+    "VCC",
+    "GND",
+    "IN",
+    "OUT"
+  ],
+  "controls": []
+}

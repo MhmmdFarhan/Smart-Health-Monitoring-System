@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "author": "Muhammad Farhan",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 9.6, "left": 110.44, "attrs": {} },
+    { "type": "chip-max30102", "id": "chip1", "top": 29.82, "left": -62.4, "attrs": {} },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": -92.86,
+      "left": -182.17,
+      "attrs": { "i2cAddress": "0x3c" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "chip1:VCC", "esp:3V3", "white", [ "v-19.2", "h172.65" ] ],
+    [ "chip1:GND", "esp:GND.2", "black", [ "h0", "v-57.6", "h220.8" ] ],
+    [ "chip1:OUT", "esp:22", "green", [ "v19.2", "h165.01" ] ],
+    [ "chip1:IN", "esp:21", "violet", [ "v0" ] ],
+    [ "oled1:VCC", "esp:3V3", "red", [ "v-28.8", "h249.75", "v144" ] ],
+    [ "oled1:GND", "esp:GND.2", "black", [ "v-38.4", "h355.2" ] ],
+    [ "esp:22", "oled1:SCL", "violet", [ "h9.6", "v-163.2", "h-345.9" ] ],
+    [ "oled1:SDA", "esp:21", "green", [ "v-9.6", "h345.67", "v182.4" ] ]
+  ],
+  "dependencies": {}
+}
